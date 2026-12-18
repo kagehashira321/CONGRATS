@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Ayyaaa ♡</title>
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:#f5e9dd;
+  font-family:Arial,sans-serif;
+  color:#624d3e;
+}
+
+.app {
+  max-width:480px;
+  min-height:100vh;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  background:#f9f1e9;
+  box-shadow:0 0 30px #79543b20;
+}
+
+.header {
+  background:#ead8c7;
+  padding:17px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+.avatar {
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  background:#bd9275;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:23px;
+}
+
+.name {
+  font-weight:bold;
+  color:#644b39;
+  font-size:15px;
+}
+
+.status {
+  font-size:11px;
+  color:#997b65;
+  margin-top:4px;
+}
+
+.chat {
+  flex:1;
+  min-height:65vh;
+  padding:20px 13px;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  background-image:radial-gradient(#c9a88c20 1px,transparent 1px);
+  background-size:24px 24px;
+}
+
+.date {
+  text-align:center;
+  font-size:11px;
+  background:#ebddcf;
+  padding:8px 14px;
+  border-radius:20px;
+  color:#8b715d;
+  margin:4px auto 12px;
+}
+
+.bubble {
+  max-width:88%;
+  padding:12px 14px 8px;
+  font-size:13px;
+  line-height:1.85;
+  border-radius:17px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  animation:appear .35s ease;
+  box-shadow:0 3px 9px #75563b10;
+}
+
+.left {
+  align-self:flex-start;
+  background:#fffdf9;
+  border-bottom-left-radius:4px;
+}
+
+.right {
+  align-self:flex-end;
+  background:#ead5c2;
+  border-bottom-right-radius:4px;
+}
+
+.time {
+  display:block;
+  text-align:right;
+  font-size:9px;
+  color:#a48b77;
+  margin-top:5px;
+}
+
+.typing {
+  align-self:flex-end;
+  background:#ead5c2;
+  border-radius:15px;
+  padding:13px 17px;
+  display:flex;
+  gap:5px;
+}
+
+.dot {
+  width:6px;
+  height:6px;
+  background:#9c785d;
+  border-radius:50%;
+  animation:bounce .7s infinite alternate;
+}
+
+.dot:nth-child(2) {
+  animation-delay:.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay:.4s;
+}
+
+@keyframes bounce {
+  to {
+    transform:translateY(-5px);
+    opacity:.4;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity:0;
+    transform:translateY(12px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.footer {
+  background:#ead8c7;
+  padding:14px;
+  text-align:center;
+  position:sticky;
+  bottom:0;
+}
+
+button {
+  border:none;
+  border-radius:25px;
+  padding:13px 24px;
+  background:#a77e61;
+  color:white;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:0 4px 12px #79543c30;
+}
+
+button:active {
+  transform:scale(.97);
+}
+
+button:disabled {
+  opacity:.5;
+}
+
+.hint {
+  color:#987b65;
+  font-size:10px;
+  margin-top:8px;
+}
+
+.end {
+  text-align:center;
+  padding:25px 15px;
+  color:#986e53;
+  animation:appear .7s ease;
+}
+
+.end h2 {
+  font-family:Georgia,serif;
+  font-weight:normal;
+  margin:12px 0;
+  font-size:26px;
+}
+
+.heart {
+  font-size:34px;
+  animation:pulse 1.3s infinite;
+}
+
+@keyframes pulse {
+  50% {transform:scale(1.2)}
+}
+
+/* FEEDBACK */
+
+#feedback {
+  display:none;
+  padding:25px 20px 35px;
+  background:#f7eee5;
+  animation:appear .7s ease;
+}
+
+.feedback-head {
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.feedback-head .icon {
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.feedback-head h2 {
+  font-family:Georgia,serif;
+  font-weight:normal;
+  color:#795b46;
+  font-size:25px;
+}
+
+.feedback-head p {
+  font-size:12px;
+  color:#a1846d;
+  line-height:1.8;
+  margin-top:9px;
+}
+
+#feedback label {
+  display:block;
+  font-size:13px;
+  color:#795b46;
+  margin:20px 0 8px;
+  font-weight:bold;
+}
+
+#feedback textarea {
+  width:100%;
+  min-height:105px;
+  resize:vertical;
+  border:1px solid #dfc7b3;
+  border-radius:13px;
+  padding:13px;
+  background:#fffaf5;
+  color:#624d3e;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  line-height:1.7;
+  outline:none;
+}
+
+#feedback textarea:focus {
+  border-color:#b58b6c;
+  box-shadow:0 0 0 2px #bd927520;
+}
+
+.wa-button {
+  width:100%;
+  margin-top:22px;
+  padding:15px;
+  background:#a77e61;
+  font-size:14px;
+}
+
+.note {
+  font-size:10px;
+  color:#a1846d;
+  text-align:center;
+  margin-top:12px;
+  line-height:1.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="avatar">♡</div>
+    <div>
+      <div class="name">Ayyaaaaa</div>
+      <div class="status">a little message for you 🤎</div>
+    </div>
+  </header>
+
+  <main class="chat" id="chat">
+
+    <div class="date">a special day ♡</div>
+
+    <div class="bubble left">
+      halooooo, ayyaaaaa 🤎
+      <span class="time">09:00</span>
+    </div>
+
+    <div class="bubble left">
+      ada sesuatu yang mau aku sampein nihhh, dibaca sampai habis yaaa.
+      <span class="time">09:00</span>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <button id="nextBtn" onclick="nextMessage()">
+      buka pesan selanjutnya ♡
+    </button>
+    <div class="hint" id="hint">
+      ada pesan kecil yang menunggu kamu...
+    </div>
+  </footer>
+
+  <!-- FORM JAWABAN AYYAAA -->
+
+  <section id="feedback">
+
+    <div class="feedback-head">
+      <div class="icon">💌</div>
+      <h2>now, it's your turn.</h2>
+      <p>
+        aku udah menyampaikan isi hati aku.<br>
+        sekarang aku mau dengar isi hati kamu.
+      </p>
+    </div>
+
+    <label>Apa yang ingin kamu sampaikan ke aku?</label>
+    <textarea id="pesan"
+      placeholder="tuliss aja semuanya, aku bakal baca..."></textarea>
+
+    <label>Apa yang kamu inginkan dari aku?</label>
+    <textarea id="harapan"
+      placeholder="misalnya lebih sabar, lebih perhatian, lebih pengertian..."></textarea>
+
+    <label>Ada saran untuk hubungan kita?</label>
+    <textarea id="saran"
+      placeholder="aku mau dengar pendapat kamu tentang kita..."></textarea>
+
+    <button class="wa-button" onclick="sendWA()">
+      kirim jawaban kamu ke aku ♡
+    </button>
+
+    <p class="note">
+      jawaban kamu akan disiapkan di WhatsApp.<br>
+      periksa kembali sebelum menekan tombol kirim yaaa 🤎
+    </p>
+
+  </section>
+
+</div>
+
+<script>
+
+const messages = [
+
+`SELAMAT YAAA SAYANGGG!! ♡
+
+selamat atas rapotnyaaa, dan selamat juga karena kamu udah berhasil melewati semester 1 ini dengan baikkk.`,
+
+`kamu hebattt, sayanggg.
+
+aku bangga sama kamu, bangga sama semua usaha yang udah kamu lakuin sampai akhirnya bisa ada di titik ini.`,
+
+`mungkin selama semester ini ada banyak hal yang kamu lewatin, ada capeknya, ada susahnya, dan ada hari-hari yang mungkin nggak berjalan sesuai keinginan kamu.
+
+tapi lihattt, kamu berhasil melewatinya sampai sekarang.`,
+
+`aku harap kamu juga bisa bangga sama diri kamu sendiri, yaaa.
+
+jangan cuma melihat hasil akhirnya, tapi ingat juga seberapa jauh kamu udah berusaha.
+
+jangan pernah ngerasa usaha kamu sia-sia, karena sekecil apa pun pencapaian yang kamu dapetin, itu tetap sesuatu yang patut dirayakan.`,
+
+`sekali lagi, good jobbb, my girl!!
+
+KAMU HEBATTT, SAYANGGG!! ♡`,
+
+`oh iyaaa, ada satu hal yang juga pengen aku sampein...`,
+
+`aku mau minta maaf yaaa, sayanggg.`,
+
+`maaf kalau selama ini aku masih sering bawel, cerewet, susah dibilangin, dan terkadang terlalu banyak tingkah sampai bikin kamu betmut.`,
+
+`maaf kalau sikap dan perkataan aku pernah bikin kamu capek, kesel, atau bahkan bikin kamu sedih.
+
+aku sadar masih banyak hal dari diri aku yang perlu diperbaiki.`,
+
+`aku nggak mau cuma meminta kamu buat memahami aku, sementara aku sendiri belum cukup baik dalam memahami kamu.`,
+
+`tapi sayanggg, aku mau kamu tahu satu hal.`,
+
+`AKU JANJI BAKAL TERUS BERUSAHA JADI LEBIH BAIK.
+
+bukan cuma buat diri aku sendiri, tapi juga buat kita, buat hubungan yang sedang kita bangun bersama.`,
+
+`aku janji bakal belajar lebih sabar, lebih bisa memahami kamu, lebih mau mendengarkan, dan nggak mengulangi kesalahan yang sama terus-menerus.`,
+
+`aku nggak mau cuma jadi seseorang yang pandai meminta maaf, tapi juga seseorang yang bisa membuktikan perubahan lewat sikap dan tindakan.`,
+
+`aku pengen kita sama-sama merasa nyaman, dihargai, dan bahagia dalam hubungan ini.
+
+karena buat aku, mempertahankan hubungan ini juga berarti terus memperbaiki diri agar kita bisa tumbuh bersama.`,
+
+`terusss, tentang kita...
+
+aku punya satu harapan besar yang selalu aku simpan tentang hubungan ini.`,
+
+`aku pengen kita bisa terus bersama, melewati banyak cerita, banyak perubahan, dan banyak hal yang mungkin belum pernah kita bayangkan sebelumnya.`,
+
+`aku pengen jadi seseorang yang bisa terus tumbuh bareng kamu.
+
+saling mendukung, saling menguatkan, dan saling mengingatkan ketika salah satu dari kita mulai kehilangan arah.`,
+
+`aku nggak cuma ingin menjadikan kamu seseorang yang hadir di masa sekarang, tapi aku juga berharap bisa menjadikan kamu seseorang yang ada di masa depan aku.`,
+
+`jujur, aku pengen nikah sama kamu, ayyaaa. ♡`,
+
+`aku pengen suatu hari nanti bisa datang dengan kesiapan yang cukup, bertemu keluarga kamu, meminta restu mereka, dan menjadikan kamu pasangan hidup aku.`,
+
+`aku pengen suatu saat nanti kita nggak perlu lagi membicarakan kapan bisa bertemu, karena kita sudah punya rumah yang bisa kita pulangi bersama.`,
+
+`aku pengen melihat kamu tetap ada di samping aku, bukan cuma sebagai pacar, tapi sebagai istri aku kelak.`,
+
+`aku tahu perjalanan kita masih panjang, masih banyak yang harus kita pelajari dan persiapkan.
+
+makanya aku mau terus berusaha menjadi lebih baik, memperbaiki diri, dan mempersiapkan masa depan kita.`,
+
+`semoga Tuhan menjaga hubungan ini, menjaga hati kita, dan memberikan jalan terbaik supaya harapan yang kita punya hari ini bisa menjadi kenyataan suatu hari nanti.`,
+
+`aku nggak cuma ingin punya cerita indah sama kamu sekarang, aku ingin punya seluruh cerita kehidupan bersama kamu.`,
+
+`from this relationship, to marriage, and hopefully forever.`,
+
+`aku mau kamu, bukan cuma untuk hari ini, tapi juga untuk masa depan yang sedang ingin aku perjuangkan.`,
+
+`sekali lagi, SELAMAT ATAS RAPOTNYA YAAA, SAYANGGG!!
+
+terus semangat buat semester berikutnya, jangan lupa istirahat, jangan terlalu keras sama diri sendiri, dan jangan pernah meremehkan kemampuan kamu.`,
+
+`aku bangga sama kamu, ayyaaa.
+
+terima kasih udah berusaha sejauh ini.
+
+i'm proud of you, my favorite person.`,
+
+`and i'll keep trying to be better for us.`,
+
+`with love,
+
+orang yang berharap bisa terus menemani perjalanan kamu, sampai hari ketika kita akhirnya bisa menyebut satu sama lain sebagai suami dan istri.
+
+♡`
+
+];
+
+let index = 0;
+let busy = false;
+
+const chat = document.getElementById("chat");
+const btn = document.getElementById("nextBtn");
+const hint = document.getElementById("hint");
+
+function scrollBottom() {
+  chat.scrollTo({
+    top:chat.scrollHeight,
+    behavior:"smooth"
+  });
+}
+
+function addBubble(text) {
+  const bubble = document.createElement("div");
+  bubble.className = "bubble right";
+  bubble.textContent = text;
+
+  const time = document.createElement("span");
+  time.className = "time";
+  time.textContent = "terkirim ✓✓";
+
+  bubble.appendChild(time);
+  chat.appendChild(bubble);
+  scrollBottom();
+}
+
+function showTyping() {
+  const typing = document.createElement("div");
+  typing.className = "typing";
+  typing.id = "typing";
+
+  for(let i=0;i<3;i++) {
+    const dot = document.createElement("div");
+    dot.className = "dot";
+    typing.appendChild(dot);
+  }
+
+  chat.appendChild(typing);
+  scrollBottom();
+}
+
+function removeTyping() {
+  const typing = document.getElementById("typing");
+  if(typing) typing.remove();
+}
+
+function nextMessage() {
+
+  if(busy || index>=messages.length) return;
+
+  busy = true;
+  btn.disabled = true;
+  btn.textContent = "sedang mengetik...";
+
+  showTyping();
+
+  const delay = Math.min(
+    900 + messages[index].length * 9,
+    2600
+  );
+
+  setTimeout(() => {
+
+    removeTyping();
+    addBubble(messages[index]);
+
+    index++;
+    busy = false;
+    btn.disabled = false;
+
+    if(index>=messages.length) {
+      finish();
+    } else {
+      btn.textContent = "balas dengan pesan berikutnya ♡";
+      hint.textContent = "pelan-pelan bacanya yaaa 🤎";
+    }
+
+  },delay);
+}
+
+function finish() {
+
+  btn.style.display = "none";
+  hint.textContent = "";
+
+  const ending = document.createElement("div");
+  ending.className = "end";
+
+  ending.innerHTML = `
+    <div class="heart">♡</div>
+    <h2>that's all for you.</h2>
+    <p>
+      selamat yaaa, ayyaaa.<br>
+      kamu hebat, dan aku bangga sama kamu.<br><br>
+      semoga cerita kita masih panjang. 🤎
+    </p>
+    <br>
+    <p style="font-size:12px">
+      made with love, just for you.
+    </p>
+  `;
+
+  chat.appendChild(ending);
+
+  document.getElementById("feedback").style.display = "block";
+
+  scrollBottom();
+
+  setTimeout(() => {
+    document.getElementById("feedback").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  },400);
+}
+
+function sendWA() {
+
+  const pesan = document.getElementById("pesan").value.trim();
+  const harapan = document.getElementById("harapan").value.trim();
+  const saran = document.getElementById("saran").value.trim();
+
+  if(!pesan && !harapan && !saran) {
+    alert("isi minimal satu jawaban dulu yaaa 🤎");
+    return;
+  }
+
+  const isi =
+`haiiii, ini jawaban aku buat kamu 🤎
+
+💌 PESAN BUAT KAMU:
+${pesan || "Tidak diisi"}
+
+♡ APA YANG AKU INGINKAN DARI KAMU:
+${harapan || "Tidak diisi"}
+
+🌷 SARAN UNTUK HUBUNGAN KITA:
+${saran || "Tidak diisi"}
+
+terima kasih udah mau dengerin aku.
+semoga kita bisa terus jadi lebih baik bersama. ♡`;
+
+  const nomor = "62895636348209";
+
+  const url = "https://wa.me/" + nomor +
+  "?text=" + encodeURIComponent(isi);
+
+  window.location.href = url;
+}
+
+</script>
+
+</body>
+</html>
